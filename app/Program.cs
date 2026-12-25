@@ -9,7 +9,6 @@ namespace leanl
         static void Main()
         {
             //string? user_input;
-            var guide = new Guide(0, "Introduction", "Intro to python", "I dont know yet");
 
             //EditTable.Write(guide);
 

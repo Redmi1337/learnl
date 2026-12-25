@@ -33,7 +33,7 @@ namespace Checkfile
             var saved = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText("save.json"));
             if (saved is not null)
             {
-                saved.TryGetValue("last_Guide", out string saved_path);
+                saved.TryGetValue("last_Guide", out string? saved_path);
                 path = saved_path;
             }
         }
