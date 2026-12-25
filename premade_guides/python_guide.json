@@ -4,13 +4,15 @@
       "id":0,
       "title": "introduction",
       "description": "intro to python",
-      "task": "i dont know yet"
+      "task": "i dont know yet",
+      "isCompleted": false
     },
   "1":
     {
       "id":1,
       "title": "smth",
       "description": "smth",
-      "task": "i dont know yet"
+      "task": "i dont know yet",
+      "isCompleted": false
     }
 }

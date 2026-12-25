@@ -12,6 +12,8 @@ namespace Classes
         private string? description;
         [JsonInclude, JsonPropertyName("task")]
         private string? task;
+        [JsonInclude, JsonPropertyName("isCompleted")]
+        bool isCompleted = false;
         public Guide() { }
         public Guide(int id, string title, string description, string task)
         {
@@ -22,7 +24,7 @@ namespace Classes
         }
         public override string ToString()
         {
-            return $"ID:\t{id}\nTitle:\t{title}\nDescription:\t{description}\nTask:\t{task}";
+            return $"ID:\t{id}\nTitle:\t{title}\nDescription:\t{description}\nTask:\t{task}\nIs completed:\t{isCompleted}";
         }
         //TODO: create tasks for user to complete and check for their completion
         //This will do for now but i need to change this urgently cause this sucks and serves no purpose

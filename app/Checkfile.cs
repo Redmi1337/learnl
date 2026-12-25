@@ -45,10 +45,5 @@ namespace Checkfile
             if (guideById.TryGetValue(id, out Guide? tempGuide)) return tempGuide;
             return null;
         }
-
-        /*static public void Write(Guide guide) //TODO: to make a proper realisation
-        {
-
-        }*/
     }
 }

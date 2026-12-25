@@ -10,23 +10,26 @@ namespace leanl
         {
             string? user_input;
 
-            //EditTable.Write(guide);
-
             var fuu = new Guide();
             bool running = true;
-            while (running)
+            while (running) //TODO: i need to make a proper loop and not this fuckery
             {
                 user_input = Console.ReadLine();
-                if (user_input == "help") Console.WriteLine(@"Type change_guide to change guide, then type guide number
-Type exit to exit the program");
-
-                if (user_input == "change_guide")
+                switch(user_input)
                 {
-                    fuu = EditJson.Read(Convert.ToInt32(Console.ReadLine()));
-                    Console.WriteLine(fuu);
+                    case "help":
+                        Console.WriteLine(
+                        @"Type change_guide to change guide, then type guide number",
+                        @"Type exit to exit the program");
+                        break;
+                    case "change_guide":
+                        fuu = EditJson.Read(Convert.ToInt32(Console.ReadLine()));
+                        Console.WriteLine(fuu);
+                        break;
+                    case "exit":
+                        running = false;
+                        break;
                 }
-
-                if (user_input == "exit") running = false; //TODO: i need to make a proper loop and not this fuckery
             }
         }
     }
