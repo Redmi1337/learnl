@@ -10,13 +10,14 @@ namespace leanl
         {
             string? user_input;
 
-            string? path = CheckFile.GetFilePath("python_guide.json");
-            if (!String.IsNullOrEmpty(path)) EditTable.path = path;
             var guide = new Guide(0, "Introduction", "Intro to python", "I dont know yet");
             //EditTable.Write(guide);
             Console.ReadKey();
+            EditJson.path = "python_guide.json";
             var fuu = new Guide();
-            EditTable.Read(ref fuu);
+            fuu = EditJson.Read(0);
+            Console.WriteLine(fuu);
+            fuu = EditJson.Read(1);
             Console.WriteLine(fuu);
 
             /*while (true)

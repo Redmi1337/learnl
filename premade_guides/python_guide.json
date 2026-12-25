@@ -1,8 +1,16 @@
-[
-  {
-    "id": 0,
-    "title": "introduction",
-    "description": "intro to python",
-    "task": "i dont know yet"
-  }
-]
+{
+  "0":
+    {
+      "id":0,
+      "title": "introduction",
+      "description": "intro to python",
+      "task": "i dont know yet"
+    },
+  "1":
+    {
+      "id":1,
+      "title": "smth",
+      "description": "smth",
+      "task": "i dont know yet"
+    }
+}

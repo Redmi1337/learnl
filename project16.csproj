@@ -7,4 +7,18 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Content Include="premade_guides\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>premade_guides\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="user_guides\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>user_guides\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="save.json">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

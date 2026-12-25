@@ -1,32 +1,42 @@
 using Classes;
 namespace Checkfile
 {
-    public static class CheckFile
+    public static class EditJson
     {
-        public static string? GetFilePath(string filename)
+        private static string? _path = null;
+        /*static EditJson()
         {
-            if (File.Exists(Path.Combine(Path.GetFullPath("premade_guides"), filename))) return Path.Combine(Path.GetFullPath("premade_guides"), filename);
-            if (File.Exists(Path.Combine(Path.GetFullPath("user_guides"), filename))) return Path.Combine(Path.GetFullPath("user_guides"), filename);
+            using JsonDocument saved = JsonDocument.Parse(_path);
+            saved.RootElement.TryGetProperty("saved", out JsonElement guide_name);
+            path = guide_name.GetString();
+            Console.WriteLine(path);
+        }*/
+        public static string? path
+        {
+            get { return _path; }
+            set { _path = ChangeGuide(value); }
+        }
+        private static string? ChangeGuide(string? filename)
+        {
+            if (String.IsNullOrWhiteSpace(filename)) return null;
+            string[] directories = ["premade_guides", "user_guides"];
+            foreach(string dir in directories)
+            {
+                string candidate = Path.Combine(AppContext.BaseDirectory, dir, filename);
+                if (File.Exists(candidate)) return candidate;
+            }
+
             return null;
         }
-    }
+        static public Guide? Read(int id)
+        {
+            var guideById = JsonSerializer.Deserialize<Dictionary<int, Guide>>(File.ReadAllText(path)) ?? [];
+            if (guideById.TryGetValue(id, out Guide? tempGuide)) return tempGuide;
+            return null;
+        }
+        /*static public void Write(Guide guide) //TODO: to make a proper realisation
+        {
 
-    public static class EditTable
-    {
-        public static string path;
-        static public void Write(Guide guide)
-        {
-            File.WriteAllText(path, JsonSerializer.Serialize(guide));
-            Console.WriteLine("Contents written successfully at" + DateTime.UtcNow);
-        }
-        static public void Read(ref Guide? guide)
-        {
-            if (JsonSerializer.Deserialize<Guide>(File.ReadAllText(path)) is null) {
-                Console.WriteLine("Cannot read the contents. The file is empty");
-                return;
-            }
-            guide = JsonSerializer.Deserialize<Guide>(File.ReadAllText(path));
-            Console.WriteLine("Contents read successfully");
-        }
+        }*/
     }
 }
