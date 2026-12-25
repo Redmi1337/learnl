@@ -8,17 +8,19 @@ namespace leanl
     {
         static void Main()
         {
-            string? user_input;
-
+            //string? user_input;
             var guide = new Guide(0, "Introduction", "Intro to python", "I dont know yet");
+
             //EditTable.Write(guide);
+
             Console.ReadKey();
-            EditJson.path = "python_guide.json";
+            //EditJson.path = "python_guide.json";
             var fuu = new Guide();
             fuu = EditJson.Read(0);
             Console.WriteLine(fuu);
             fuu = EditJson.Read(1);
             Console.WriteLine(fuu);
+
 
             /*while (true)
             {
