@@ -22,7 +22,7 @@ namespace Classes
         }
         public override string ToString()
         {
-            return $"ID:\t{id}\nTitle:\t{title}\nDescription:\t{description}\nTask:\t{task}\n";
+            return $"ID:\t{id}\nTitle:\t{title}\nDescription:\t{description}\nTask:\t{task}";
         }
         //TODO: create tasks for user to complete and check for their completion
         //This will do for now but i need to change this urgently cause this sucks and serves no purpose
