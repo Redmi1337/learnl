@@ -1,5 +1,4 @@
 ﻿global using System.IO;
-global using System.Text.Json;
 using Checkfile;
 using Classes;
 namespace leanl
