@@ -5,17 +5,20 @@ namespace Checkfile
     {
         private static string? _path;
 
+        //NOTE: i dont think this is right and i might need to rewrite it
         static EditJson()
         {
             ChangeGuide();
         }
 
+        //TODO: make better pathfinding
         public static string? path
         {
             get { return _path; }
             set { _path = ChangeGuide(value); }
         }
 
+        //TODO: migrate to SQLite from freaking json, i hate it
         private static string? ChangeGuide(string? filename)
         {
             if (String.IsNullOrWhiteSpace(filename)) return null;
@@ -27,7 +30,7 @@ namespace Checkfile
             }
             return null;
         }
-
+        //TODO: change freaking json to sqlite there too, i hate working with json's
         private static void ChangeGuide()
         {
             var saved = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText("save.json"));
@@ -38,6 +41,7 @@ namespace Checkfile
             }
         }
 
+        //TODO: rewrite from json to sqlite when i finally migrate
         static public Guide? Read(int id)
         {
             if (String.IsNullOrWhiteSpace(path)) return null;

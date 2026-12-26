@@ -12,15 +12,19 @@ namespace leanl
 
             var fuu = new Guide();
             bool running = true;
-            while (running) //TODO: i need to make a proper loop and not this fuckery
+            //NOTE: i think this is proper enough for now
+            //TODO: yeah, i better rework this when i start using avalonia or some shit
+            while (running)
             {
                 user_input = Console.ReadLine();
                 switch(user_input)
                 {
                     case "help":
                         Console.WriteLine(
-                        @"Type change_guide to change guide, then type guide number",
-                        @"Type exit to exit the program");
+                        """
+                        Type change_guide to change guide, then type guide number
+                        Type exit to exit the program
+                        """);
                         break;
                     case "change_guide":
                         fuu = EditJson.Read(Convert.ToInt32(Console.ReadLine()));

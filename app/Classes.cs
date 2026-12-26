@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace Classes
 {
+    //NOTE: thats probably fucked too when i migrate to sqlite
     public class Guide
     {
         [JsonInclude, JsonPropertyName("id")]
@@ -26,7 +27,7 @@ namespace Classes
         {
             return $"ID:\t{id}\nTitle:\t{title}\nDescription:\t{description}\nTask:\t{task}\nIs completed:\t{isCompleted}";
         }
-        //TODO: create tasks for user to complete and check for their completion
-        //This will do for now but i need to change this urgently cause this sucks and serves no purpose
+        //TODO: create tasks for user to complete and check for their completion (I wont probably ever implement this)
+        //NOTE: This will do for now but i need to change this urgently cause this sucks and serves no purpose
     }
 }
